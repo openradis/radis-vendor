@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenRADIS four-route provider report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "date_utc",
+    "runner",
+    "environment",
+    "product",
+    "build",
+    "scope",
+    "operation",
+    "result",
+    "routes",
+    "recovery",
+    "limitations"
+  ],
+  "properties": {
+    "scenario": {
+      "const": "openradis-provider-four-routes-v1"
+    },
+    "date_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "authorized-provider-staging"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "build": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "acknowledgment",
+        "completion",
+        "requested_at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acknowledgment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requested_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "acknowledged_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "completion_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "result": {
+      "enum": [
+        "observed",
+        "failed",
+        "inconclusive"
+      ]
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "/products/42": {
+          "$ref": "#/$defs/readings"
+        },
+        "/collections/kitchen": {
+          "$ref": "#/$defs/readings"
+        },
+        "/promotions": {
+          "$ref": "#/$defs/readings"
+        },
+        "/products/81": {
+          "$ref": "#/$defs/readings"
+        }
+      }
+    },
+    "recovery": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "prior_report": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "observed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "routes": {
+            "required": [
+              "/products/42",
+              "/collections/kitchen",
+              "/promotions",
+              "/products/81"
+            ],
+            "properties": {
+              "/products/42": {
+                "properties": {
+                  "warm": {
+                    "type": "object"
+                  },
+                  "after": {
+                    "type": "object"
+                  }
+                }
+              },
+              "/collections/kitchen": {
+                "properties": {
+                  "warm": {
+                    "type": "object"
+                  },
+                  "after": {
+                    "type": "object"
+                  }
+                }
+              },
+              "/promotions": {
+                "properties": {
+                  "warm": {
+                    "type": "object"
+                  },
+                  "after": {
+                    "type": "object"
+                  }
+                }
+              },
+              "/products/81": {
+                "properties": {
+                  "warm": {
+                    "type": "object"
+                  },
+                  "after": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "observation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "cache",
+        "time_utc"
+      ],
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "cache": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "origin_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "readings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warm",
+        "after"
+      ],
+      "properties": {
+        "warm": {
+          "$ref": "#/$defs/observation"
+        },
+        "after": {
+          "$ref": "#/$defs/observation"
+        },
+        "later": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "scenario": "openradis-provider-four-routes-v1",
+  "date_utc": "2026-11-26T20:57:22.312112+00:00",
+  "runner": "OpenRADIS project",
+  "environment": "local",
+  "product": "OpenRADIS reference edge",
+  "build": "radis-edge sha256:b9aa6db746ab341841c15568a00ed66f0dcc2467b811ea7ab423b573ae253987",
+  "scope": "one loopback edge, one origin, one variant per URL",
+  "operation": {
+    "name": "native named-group invalidation",
+    "acknowledgment": "HTTP 204 from the local edge",
+    "completion": null,
+    "requested_at": "2026-11-26T20:57:22.307156+00:00",
+    "acknowledged_at": "2026-11-26T20:57:22.307546+00:00"
+  },
+  "routes": {
+    "/products/42": {
+      "warm": {
+        "time_utc": "2026-11-26T20:57:22.303325+00:00",
+        "body": "Kettle EUR 99",
+        "cache": "radis-edge; hit; ttl=299",
+        "origin_count": 1
+      },
+      "after": {
+        "time_utc": "2026-11-26T20:57:22.308339+00:00",
+        "body": "Kettle EUR 79",
+        "cache": "radis-edge; fwd=miss; fwd-status=200",
+        "origin_count": 2
+      }
+    },
+    "/collections/kitchen": {
+      "warm": {
+        "time_utc": "2026-11-26T20:57:22.304748+00:00",
+        "body": "Kitchen listing: kettle EUR 99",
+        "cache": "radis-edge; hit; ttl=299",
+        "origin_count": 1
+      },
+      "after": {
+        "time_utc": "2026-11-26T20:57:22.309108+00:00",
+        "body": "Kitchen listing: kettle EUR 79",
+        "cache": "radis-edge; fwd=miss; fwd-status=200",
+        "origin_count": 2
+      }
+    },
+    "/promotions": {
+      "warm": {
+        "time_utc": "2026-11-26T20:57:22.305946+00:00",
+        "body": "Featured kettle EUR 99",
+        "cache": "radis-edge; hit; ttl=299",
+        "origin_count": 1
+      },
+      "after": {
+        "time_utc": "2026-11-26T20:57:22.309933+00:00",
+        "body": "Featured kettle EUR 79",
+        "cache": "radis-edge; fwd=miss; fwd-status=200",
+        "origin_count": 2
+      }
+    },
+    "/products/81": {
+      "warm": {
+        "time_utc": "2026-11-26T20:57:22.307069+00:00",
+        "body": "Teapot EUR 149",
+        "cache": "radis-edge; hit; ttl=299",
+        "origin_count": 1
+      },
+      "after": {
+        "time_utc": "2026-11-26T20:57:22.310298+00:00",
+        "body": "Teapot EUR 149",
+        "cache": "radis-edge; hit; ttl=299",
+        "origin_count": 1
+      }
+    }
+  },
+  "result": "observed",
+  "recovery": "Second edit. The missing credential returned HTTP 401; the prior edition was still a hit. Restoring the credential returned 204 and the edited body was read.",
+  "limitations": [
+    "No CDN account was used. This run observes one local cache instance."
+  ]
+}

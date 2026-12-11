@@ -1,0 +1,1 @@
+Official public test data from Akamai Technologies, Inc., AkamaiOPEN-edgegrid-python, revision 42640cbf8386736a90a1b8791bbe93d523b8256a. Apache License 2.0, included as LICENSE. Fixture JSON is unmodified; parent-edgegrid-control.py transforms the first three cases into the scratch Rust test proposal. No production credential is included.

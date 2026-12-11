@@ -1,0 +1,30 @@
+{
+  "id": "openradis-provider-four-routes-v1",
+  "mutation": "product:42",
+  "routes": [
+    {
+      "path": "/products/42",
+      "group": "product:42",
+      "before": "Kettle EUR 99",
+      "after": "Kettle EUR 79"
+    },
+    {
+      "path": "/collections/kitchen",
+      "group": "product:42",
+      "before": "Kitchen listing: kettle EUR 99",
+      "after": "Kitchen listing: kettle EUR 79"
+    },
+    {
+      "path": "/promotions",
+      "group": "product:42",
+      "before": "Featured kettle EUR 99",
+      "after": "Featured kettle EUR 79"
+    },
+    {
+      "path": "/products/81",
+      "group": "product:81",
+      "before": "Teapot EUR 149",
+      "after": "Teapot EUR 149"
+    }
+  ]
+}

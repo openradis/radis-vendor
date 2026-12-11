@@ -1,0 +1,114 @@
+[package]
+name = "radis-vendor"
+version = "0.1.0"
+description = "Translates RADIS out-of-band invalidation into vendor CDN purge calls. Not a conformant RADIS implementation — see README.md."
+readme = "README.md"
+keywords = ["http", "cache", "cdn", "invalidation", "radis"]
+categories = ["caching", "web-programming"]
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "radis-vendor"
+path = "src/main.rs"
+
+[dependencies]
+radis-vendor-core = { path = "../radis-vendor-core", version = "0.1.0" }
+# Experimental source builds use workspace path dependencies. This crate
+# is not published with v0.1. The dependency direction is radis-vendor ->
+# radis-core/radis-http, never the other way.
+radis-core.workspace = true
+radis-http.workspace = true
+
+# The server side: radis-vendor exposes exactly one endpoint,
+# /vendor/invalidate — its own contract, not the delivery profile's §5
+# out-of-band endpoint (see src/lib.rs for why that used to be true and no
+# longer is).
+axum = "0.8"
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "time",
+    "sync",
+    "signal",
+] }
+
+# The client side: one HTTP client per adapter's outbound purge calls,
+# rustls to match the house style set by radis-sync and
+# examples/fullstack-postgres's relay. No vendor SDK is a dependency here,
+# by design (see README.md). The adapters use REST over reqwest;
+# CloudFront and Akamai add their provider-specific request signing.
+reqwest = { version = "0.13", default-features = false, features = [
+    "rustls",
+    "rustls-native-certs",
+    "json",
+] }
+
+# Structured request/response bodies for the /vendor/invalidate contract
+# and for the JSON-speaking adapters (cloudflare, fastly, custom).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Static TOML configuration, mirroring radis-sync's config format.
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+
+# Request signing: Akamai's EdgeGrid (feature "akamai") and CloudFront's
+# hand-rolled SigV4 (feature "cloudfront", src/adapters/sigv4.rs) both use
+# this small, widely-used pair of pure-algorithm crates, not a vendor SDK.
+hmac = { version = "0.12", optional = true }
+sha2 = { version = "0.10", optional = true }
+base64 = { version = "0.22", optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+# Fastly's purge-by-key path is a URL path segment (feature "fastly" only):
+# a group name may contain bytes that are not valid there unescaped.
+percent-encoding = { version = "2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "test-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[features]
+default = ["custom"]
+# Cloudflare's `purge_cache` API: bearer token auth, JSON body. No extra
+# dependency beyond the base reqwest/serde_json client.
+cloudflare = []
+# Fastly's per-key purge API: a static API token header, one HTTP call per
+# surrogate key.
+fastly = ["dep:percent-encoding"]
+# CloudFront's CreateInvalidation/GetInvalidation: request shape, polling
+# and hand-rolled SigV4 signing (src/adapters/sigv4.rs), never exercised
+# against AWS — see src/adapters/cloudfront.rs and README.md.
+cloudfront = ["dep:hmac", "dep:sha2", "dep:uuid"]
+# Akamai's Fast Purge (EdgeGrid-signed) API. Unverified against a real
+# account — see docs/PROVIDER-TRUTH.md — and marked so in code and at
+# startup.
+akamai = ["dep:hmac", "dep:sha2", "dep:base64", "dep:uuid"]
+# The operator-configured HTTP endpoint: the reference implementation of
+# `radis_vendor_core::VendorAdapter`, not a special case. Default-on: it
+# is the escape hatch every deployment can use with zero vendor-specific
+# code.
+custom = []
+# Every bundled adapter at once — convenient for CI and for exploring the
+# whole surface; not a recommended production configuration (an operator
+# should compile in exactly the adapter(s) they run).
+all = ["cloudflare", "fastly", "cloudfront", "akamai", "custom", "bunny", "myra"]
+# Exact projected tags and explicit resource maps; no additional dependencies.
+bunny = []
+myra = []
+# Cross-cutting client-certificate authentication (--client-cert/--client-key),
+# usable by any adapter's outbound HTTP client, including custom. Real
+# operator need: internal caches and some enterprise CDN endpoints require
+# mTLS rather than a bearer token. No extra dependency: reqwest's `rustls`
+# feature (already a base dependency) parses the client identity PEM
+# itself via `reqwest::Identity::from_pem`.
+mtls = []
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"

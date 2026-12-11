@@ -1,0 +1,28 @@
+name: Provider observation
+description: Share what happened when a dependency changed on infrastructure you use.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A few sentences are enough. Incomplete results and unexpected behavior are welcome. A maintainer can help turn an observation into a reviewed report later.
+
+        Share only details you can make public. Omit credentials, customer data and account identifiers. Please use [the private security contact](https://github.com/openradis/radis-vendor/blob/main/SECURITY.md) for suspected vulnerabilities.
+  - type: input
+    id: product
+    attributes:
+      label: Which cache, CDN or purge worker did you use?
+      placeholder: For example, CloudFront on a staging distribution
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you try, and what did you see?
+      description: A returned status, a response body, or the point where you could go no further is enough to start.
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: What happened to an unrelated response?
+      description: If you checked, include any sign it stayed cached or reached the origin again. You can leave this blank.

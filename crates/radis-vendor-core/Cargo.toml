@@ -1,0 +1,27 @@
+[package]
+name = "radis-vendor-core"
+version = "0.1.0"
+description = "The VendorAdapter seam between RADIS's delivery profile and a vendor CDN's control-plane API — implement it outside this repository, no pull request required"
+readme = "README.md"
+keywords = ["http", "cache", "cdn", "invalidation", "radis"]
+categories = ["caching", "web-programming"]
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+radis-core.workspace = true
+# `provider_key`'s deterministic RADIS-group -> vendor-tag projection
+# (ProviderKey::v1). A plain, non-optional dependency: the projection is
+# part of this crate's public surface, used the same way by every adapter
+# (bundled or third-party) that opts into it — see `provider_key`'s module
+# docs.
+sha2 = "0.10"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

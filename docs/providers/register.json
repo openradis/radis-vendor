@@ -1,0 +1,149 @@
+[
+  {
+    "id": "aws-cloudfront",
+    "product": "AWS CloudFront",
+    "implementation": "bundled",
+    "feature": "cloudfront",
+    "operation": "Tag invalidation and completion polling",
+    "evidence": "Local tests exercise request signing and the bounded completion poll.",
+    "next": "Verify a tag attached before the edit, then read both affected and unrelated variants.",
+    "source": "crates/radis-vendor/src/adapters/cloudfront.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "cloudflare",
+    "product": "Cloudflare",
+    "implementation": "bundled",
+    "feature": "cloudflare",
+    "operation": "Tag purge",
+    "evidence": "Local HTTP tests exercise tag submission and acknowledgment.",
+    "next": "Record purge acceptance and the first two reads through the same cache location.",
+    "source": "crates/radis-vendor/src/adapters/cloudflare.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "fastly",
+    "product": "Fastly",
+    "implementation": "bundled",
+    "feature": "fastly",
+    "operation": "Hard surrogate-key purge",
+    "evidence": "Local tests exercise the service selector and one request per surrogate key.",
+    "next": "Use a dedicated disposable service. This purge defaults to production. Compare a tagged refill with an unrelated hit.",
+    "source": "crates/radis-vendor/src/adapters/fastly.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "akamai",
+    "product": "Akamai",
+    "implementation": "bundled",
+    "feature": "akamai",
+    "operation": "Fast Purge invalidate on the production network",
+    "evidence": "Local protocol tests and official EdgeGrid vectors exercise the signed request.",
+    "next": "Use an isolated test property only. Check reuse when the origin is unavailable.",
+    "source": "crates/radis-vendor/src/adapters/akamai.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "bunny-net",
+    "product": "bunny.net",
+    "implementation": "bundled",
+    "feature": "bunny",
+    "operation": "Pull Zone tag purge",
+    "evidence": "Local tests exercise one projected tag for a configured Pull Zone.",
+    "next": "Check the zone, its cache configuration and an unaffected object.",
+    "source": "crates/radis-vendor/src/adapters/bunny.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "myra-security",
+    "product": "Myra Security",
+    "implementation": "bundled",
+    "feature": "myra",
+    "operation": "Mapped resource clearing",
+    "evidence": "Local tests exercise an explicit group-to-resource map.",
+    "next": "Read the mapped resource, a sibling and a separately warmed variant.",
+    "source": "crates/radis-vendor/src/adapters/myra.rs",
+    "reviewed_reports": []
+  },
+  {
+    "id": "google-cloud-cdn",
+    "product": "Google Cloud CDN",
+    "implementation": "foundation",
+    "operation": "URL-map tag invalidation",
+    "evidence": "Fixtures cover host-scoped batches and operation errors.",
+    "next": "Verify tag matching and the control on one URL map. Retain a receipt for each batch.",
+    "source": "docs/providers/google-cloud-cdn.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "vercel",
+    "product": "Vercel",
+    "implementation": "external",
+    "operation": "Preview tag invalidation or deletion",
+    "evidence": "Local tests cover preview purges for one project and same-team rewrites, including partial failure.",
+    "next": "Check the first and later reads on the child and each caching parent. Keep a receipt per project.",
+    "source": "docs/providers/vercel.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "netlify",
+    "product": "Netlify",
+    "implementation": "external",
+    "operation": "Site and deploy tag purge",
+    "evidence": "Local tests connect the custom bridge to a receiver that requires an explicit tag list.",
+    "next": "Verify the selected domain and deploy alias. Keep another deployment warm as a control.",
+    "source": "docs/providers/netlify.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "alibaba-cloud-cdn",
+    "product": "Alibaba Cloud CDN",
+    "implementation": "foundation",
+    "operation": "Cache-tag refresh",
+    "evidence": "The example uses the official Python client. Local tests exercise its request and response models.",
+    "next": "For Force=false, use an origin that sends Last-Modified. Record every task ID and check the control.",
+    "source": "docs/providers/alibaba-cloud-cdn.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "tencent-edgeone",
+    "product": "Tencent EdgeOne",
+    "implementation": "foundation",
+    "operation": "Zone and domain tag purge",
+    "evidence": "Fixtures cover scoped tag purges, mixed job results and extraction of URL normalization settings.",
+    "next": "Record the zone’s URL normalization settings and compare equivalent URL variants with a control.",
+    "source": "docs/providers/tencent-edgeone.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "google-media-cdn",
+    "product": "Google Media CDN",
+    "implementation": "investigated",
+    "operation": "EdgeCacheService invalidation",
+    "evidence": "The product documentation describes the Network Services API and its empty success response.",
+    "next": "Observe the first refill for one service and host. File the result separately from Google Cloud CDN.",
+    "source": "docs/providers/google-media-cdn.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "ionos-cloud-cdn",
+    "product": "IONOS Cloud CDN",
+    "implementation": "investigated",
+    "operation": "No customer selective purge per October support reply",
+    "evidence": "The maintainer reports a 9 October 2026 Customer Care reply stating that Cloud CDN distributions lack customer selective purge. Web-hosting CDN is a separate product.",
+    "next": "An engineering referral after publication could clarify future integration options.",
+    "source": "docs/PROVIDER-TRUTH.md",
+    "reviewed_reports": []
+  },
+  {
+    "id": "custom-http",
+    "product": "Custom HTTP",
+    "implementation": "connector",
+    "feature": "custom",
+    "operation": "Operator-controlled purge endpoint",
+    "evidence": "A local receiver exercises the connector’s request and response behavior.",
+    "next": "Connect an existing worker and document exactly what its success response acknowledges.",
+    "source": "examples/external-adapter/README.md",
+    "reviewed_reports": []
+  }
+]

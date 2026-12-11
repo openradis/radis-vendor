@@ -1,0 +1,28 @@
+[
+  {
+    "method": "POST",
+    "path": "/2020-05-31/distribution/E123/invalidation",
+    "payload": "<x/>",
+    "host": "cloudfront.amazonaws.com",
+    "access_key_id": "AKIDEXAMPLE",
+    "secret_access_key": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "region": "us-east-1",
+    "service": "cloudfront",
+    "amz_date": "20260825T093007Z",
+    "expected_authorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260825/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=66c88e0d9b9221f59446690236c7425d455c193b6213d91316a8081d5a65ceb8",
+    "expected_payload_hash": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+  },
+  {
+    "method": "GET",
+    "path": "/2020-05-31/distribution/E123/invalidation/I456",
+    "payload": "",
+    "host": "cloudfront.amazonaws.com",
+    "access_key_id": "AKIDEXAMPLE",
+    "secret_access_key": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "region": "us-east-1",
+    "service": "cloudfront",
+    "amz_date": "20260825T093007Z",
+    "expected_authorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260825/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=211c05a757ebe63f8d01a643de1671a44beb49a7869dfd9ae8616064e93d06ce",
+    "expected_payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

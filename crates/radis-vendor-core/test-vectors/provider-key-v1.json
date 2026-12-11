@@ -1,0 +1,48 @@
+{
+  "algorithm": "r1 || lowercase_hex(sha256(\"radis-provider-key-v1\" || 0x00 || origin || 0x00 || group))",
+  "notes": [
+    "origin and group are UTF-8 encoded exactly as written here (both are pure ASCII in every case below, since radis_core::Group restricts group names to printable ASCII 0x20..=0x7E and a URI origin is ASCII by construction).",
+    "0x00 is a single literal NUL byte, never present in a valid origin or group, so it is an unambiguous field separator.",
+    "key is always exactly 66 ASCII characters: the 2-character prefix \"r1\" plus 64 lowercase hex characters (32 SHA-256 bytes).",
+    "This file is checked byte-for-byte against radis-vendor-core's own implementation by crates/radis-vendor-core/src/provider_key.rs's own test suite (every_vector_in_the_language_neutral_test_vectors_file_matches_this_crate) — it cannot silently drift from the Rust implementation.",
+    "A bridge implementation in another language should reproduce every 'key' value below from the given 'origin' and 'group' before being trusted to compute new ones."
+  ],
+  "cases": [
+    {
+      "description": "plain case",
+      "origin": "https://shop.example",
+      "group": "article:42",
+      "key": "r1c536d5557e023948a6fc8bbf002ea22d7147ae7da63f7a8608d6d8d3d57b6e09"
+    },
+    {
+      "description": "case-differing group, same origin -- must project differently from the plain case's uppercase counterpart",
+      "origin": "https://shop.example",
+      "group": "Product:42",
+      "key": "r100910cb86281da305c863560acacbbaf93ae297e3975a22d3b19aa9faf15d55e"
+    },
+    {
+      "description": "the lowercase counterpart of the previous case -- proves Product:42 and product:42 project to two different keys, not one",
+      "origin": "https://shop.example",
+      "group": "product:42",
+      "key": "r139dbf403f3d0fa08bc4213656b2ce2c37fa7391c15e7b370c8758dd8e7fe0fd2"
+    },
+    {
+      "description": "same group name as the plain case, different origin -- proves two origins sharing one vendor account cannot collide",
+      "origin": "https://other.example",
+      "group": "article:1",
+      "key": "r16ad6a2debb286e18f732f3d9d6a649bc55f3f85cc562380917f25cc054323449"
+    },
+    {
+      "description": "same group name as above, original origin -- paired with the previous case to isolate the origin's effect on the digest",
+      "origin": "https://shop.example",
+      "group": "article:1",
+      "key": "r17320375c4f67ac4a319a1a572a1273d67b3c26a64269df5f194c4e25f33d6be2"
+    },
+    {
+      "description": "a group containing a space -- RADIS permits this (printable ASCII), CloudFront and Cloudflare's own tag syntax do not; the projection must still produce a space-free key",
+      "origin": "https://shop.example",
+      "group": "back to school",
+      "key": "r1e50c3fe8b006be4d1e1c99d5209e79a7dbae16a52f7f2b7bffab50103de14196"
+    }
+  ]
+}

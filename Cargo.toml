@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/radis-vendor-core", "crates/radis-vendor"]
+default-members = ["crates/radis-vendor-core", "crates/radis-vendor"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/openradis/radis-vendor"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Providers depend on the shared contract; the SDK and edge do not depend
+# on provider adapters. Development checks can supply temporary Cargo patches.
+radis-core = "0.1.0"
+radis-http = "0.1.0"
