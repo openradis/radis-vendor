@@ -67,18 +67,5 @@ queue. Embed your own implementation in your own process.
 cargo run --locked -p radis-vendor-core --example operator_queue
 ```
 
-The release build above requires the shared SDK dependencies on crates.io.
-For a pre-registry source rehearsal, place a standalone SDK source checkout
-at `../radis` next to the standalone vendor checkout. From the vendor root:
-
-```sh
-cargo --config "patch.crates-io.radis-core.path='../radis/crates/radis-core'" \
-      --config "patch.crates-io.radis-http.path='../radis/crates/radis-http'" \
-      run --locked -p radis-vendor-core --example operator_queue
-```
-
-This two-checkout build works from the component source trees. During
-publication rehearsal, verify anonymous retrieval of both source trees and
-then run the first command with a clean Cargo home against the released
-SDK crates. A private-source rehearsal alone cannot establish anonymous
-installation. Neither path publishes a crate.
+The lockfile pulls the SDK from crates.io. The example runs locally and
+requires no provider account.
