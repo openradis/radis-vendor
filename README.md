@@ -11,15 +11,16 @@ Fastly, CloudFront, Akamai, bunny.net, Myra Security, and an operator-configured
 
 ## Building experimental sources
 
-In the monorepo, build from the workspace root with
-`cargo build --locked -p radis-vendor`. This does not verify a registry install.
-The standalone manifest names versioned `radis-core` and `radis-http`
-dependencies. Until those versions are published, supply explicit Cargo patch
-overrides pointing to reviewed SDK source checkouts; merely placing repositories
-next to each other does not override registry dependencies. Record both source
-SHAs and the verification lockfile. This is source verification, not a claim of
-a stable vendor crate installation.
+Run from the root of this checkout.
 
+```sh
+cargo build --locked -p radis-vendor
+```
+
+The lockfile resolves [radis-core 0.1.0](https://crates.io/crates/radis-core/0.1.0)
+and [radis-http 0.1.0](https://crates.io/crates/radis-http/0.1.0) from crates.io.
+The build needs no separate SDK checkout or Cargo override. Both vendor crates
+remain experimental and build from this repository.
 
 Production HTTP clients disable redirects, including with mTLS. A redirect
 response does not establish purge acceptance. Library users supplying a custom
@@ -286,11 +287,8 @@ radis-vendor(-core) ──depends on──▶ radis-core / radis-http     ✅
 radis-edge / radis-sync / radis-check ──▶ radis-vendor(-core)    ❌ never
 ```
 
-`radis-core` and `radis-http` are versioned `crates.io` dependencies (see
-the workspace `Cargo.toml`). Before their publication, local verification
-requires explicit Cargo patch overrides pointing to their source checkouts.
-This project reuses their `Group`, `Compatibility`, and
-`Compatibility::check` rather than re-implementing tag mapping.
+The vendor crates use the SDK’s `Group`, `Compatibility` and
+`Compatibility::check` for tag mapping.
 
 ## Bring your current provider
 
