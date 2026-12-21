@@ -1,21 +1,26 @@
 # radis-vendor
 
-> **Experimental / unreleased.** Source for inspection and local experiments;
-> there is no stable tag or published crate yet, and no CDN
-> adapter has been verified against a live vendor account.
+OpenRADIS lets applications name related HTTP responses and invalidate them together when the underlying data changes.
 
-Translates [RADIS](https://github.com/openradis/radis-spec) delivery-profile
-out-of-band invalidation intent into vendor CDN purge calls: Cloudflare,
-Fastly, CloudFront, Akamai, bunny.net, Myra Security, and an operator-configured
-`custom` endpoint.
+**Experimental source only.** This bridge translates group invalidations into
+purge calls for Cloudflare, Fastly, CloudFront, Akamai, bunny.net, Myra
+Security or a custom endpoint. It has no stable tag or published crate.
+The project has yet to test the adapters against live vendor accounts.
 
 ## Building experimental sources
 
-Run from the root of this checkout.
+With Git and Rust 1.85 or later, try the local queue example. It uses
+a demonstration worker and needs no CDN credentials.
 
 ```sh
+git clone --depth 1 https://github.com/openradis/radis-vendor.git
+cd radis-vendor
 cargo build --locked -p radis-vendor
+cargo run --locked -p radis-vendor-core --example operator_queue
 ```
+
+The worker prints the key it received. The example then disconnects the
+worker and checks that the next request is refused.
 
 The lockfile resolves [radis-core 0.1.0](https://crates.io/crates/radis-core/0.1.0)
 and [radis-http 0.1.0](https://crates.io/crates/radis-http/0.1.0) from crates.io.
